@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💀 RIDERMAX HOST</title><style>
+body{
+ background:linear-gradient(145deg,#0a0f1a,#1a2538);
+ color:#00ffaa;
+ font-family:monospace;
+ text-align:center;
+ direction:rtl;
+}
+
+/* الصور */
+.logo{
+ width:90px;
+ height:90px;
+ border-radius:50%;
+ border:3px solid #00ffaa;
+ margin:10px;
+ object-fit:cover;
+}
+
+/* عنوان */
+h1{
+ text-shadow:0 0 20px #00ffaa;
+}
+
+/* زر */
+button{
+ background:#00ffaa;
+ color:black;
+ padding:20px 50px;
+ border:none;
+ border-radius:50px;
+ font-size:22px;
+ margin-top:20px;
+ cursor:pointer;
+ box-shadow:0 0 30px #00ffaa;
+ transition:0.2s;
+}
+
+button:active{
+ transform:scale(0.95);
+}
+
+/* اللوق */
+.log{
+ background:black;
+ margin:20px;
+ padding:15px;
+ height:220px;
+ overflow:auto;
+ text-align:left;
+ border-radius:20px;
+ font-size:14px;
+}
+
+/* تأثير خفيف */
+.glow{
+ animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+ from{opacity:0.7}
+ to{opacity:1}
+}
+</style></head><body><!-- صورة 1 (مدموجة) --><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAwZmZhYSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JTUcxPC90ZXh0Pjwvc3ZnPg=="><h1 class="glow">@ridermax707</h1><!-- صورة 2 (مدموجة) --><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzAwYWFmZiIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JTUcyPC90ZXh0Pjwvc3ZnPg=="><h2>🔥 GoldHEN Loader (9.00)</h2><button onclick="run()">💀 هكرني ابن بنية</button>
+
+<div class="log" id="log"></div><script>
+function log(t){
+ let box=document.getElementById("log");
+ box.innerHTML+="[ "+new Date().toLocaleTimeString()+" ] "+t+"<br>";
+ box.scrollTop=box.scrollHeight;
+}
+
+function run(){
+
+ log("🚀 بدء التشغيل...");
+ log("📡 محاولة الاتصال بـ BinLoader...");
+
+ let socket=new WebSocket("ws://127.0.0.1:9020");
+ socket.binaryType="arraybuffer";
+
+ socket.onopen=()=>{
+  log("✅ تم الاتصال");
+
+  fetch("goldhen.bin")
+  .then(r=>{
+    if(!r.ok){
+      throw new Error("goldhen.bin غير موجود");
+    }
+    return r.arrayBuffer();
+  })
+  .then(buf=>{
+    socket.send(buf);
+    log("🎉 تم تشغيل GoldHEN بنجاح!");
+  })
+  .catch(e=>{
+    log("❌ خطأ: "+e.message);
+  });
+ };
+
+ socket.onerror=()=>{
+  log("❌ فشل الاتصال (شغل GoldHEN أو exploit أول)");
+ };
+
+}
+</script></body>
+</html>
